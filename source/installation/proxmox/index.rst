@@ -258,13 +258,13 @@ Füge dann für Proxmox VE eine neue Paketquelle für die No-Subscription-Pakete
 
 .. code::
 
-cat > /etc/apt/sources.list.d/proxmoxxxxxx.sources <<EOF
-echo  Types: deb
-URIs: http://download.proxmox.com/debian/pve
-Suites: trixie
-Components: pve-no-subscription
-Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
-EOF
+	cat > /etc/apt/sources.list.d/proxmoxxxxxx.sources <<EOF
+	echo  Types: deb
+	URIs: http://download.proxmox.com/debian/pve
+	Suites: trixie
+	Components: pve-no-subscription
+	Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+	EOF
 
 Aktualisiere danach die Paketquellen und die Pakete:
 
