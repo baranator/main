@@ -258,7 +258,7 @@ Füge dann für Proxmox VE eine neue Paketquelle für die No-Subscription-Pakete
 
 .. code::
 
-	cat > /etc/apt/sources.list.d/proxmoxxxxxx.sources <<EOF
+	cat > /etc/apt/sources.list.d/proxmox.sources <<EOF
 	echo  Types: deb
 	URIs: http://download.proxmox.com/debian/pve
 	Suites: trixie
