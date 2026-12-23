@@ -243,12 +243,12 @@ Um Proxmox Updates installieren zu können, müssen in der Shell des Nodes <host
 
    Proxmox Shell
 
-Kommentiere zuerst die Paketquellen für die Enterprise-Pakete aus, die nach der Erstinstallation automatisch eingerichtet wurden:
+Deaktiviere zuerst die Paketquellen für die Enterprise-Pakete, die nach der Erstinstallation automatisch eingerichtet wurden:
 
 .. code::
 
-   sed -i -e 's/^/#/' /etc/apt/sources.list.d/pve-enterprise.list
-   sed -i -e 's/^/#/' /etc/apt/sources.list.d/ceph.list
+   echo 'Enabled: no' >> /etc/apt/sources.list.d/pve-enterprise.sources
+   echo 'Enabled: no' >> /etc/apt/sources.list.d/ceph.sources
 
 .. hint:
 
@@ -258,7 +258,13 @@ Füge dann für Proxmox VE eine neue Paketquelle für die No-Subscription-Pakete
 
 .. code::
 
-  echo "deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription" >> /etc/apt/sources.list.d/pve-no-subscription.list
+cat > /etc/apt/sources.list.d/proxmoxxxxxx.sources <<EOF
+echo  Types: deb
+URIs: http://download.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+EOF
 
 Aktualisiere danach die Paketquellen und die Pakete:
 
